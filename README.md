@@ -45,7 +45,7 @@ No Homebridge install needed. Prebuilt Bluetooth binaries ship for macOS, Raspbe
    ```
    On macOS, allow Bluetooth access for your terminal app when asked.
 2. Wait about 30 seconds. The log lists every Gardena device it sees, then `Scan finished`.
-3. Put the address into `devices` in `dev/config.json`, for example `{ "address": "...", "name": "Garden Tap" }`, then run `npm run dev` again. The log shows the model, firmware, valve state and battery on every poll.
+3. Put the address into `devices` in `dev/config.json`, for example `{ "address": "...", "name": "Garden Tap" }`, then run `npm run dev` again. The log shows the model and firmware after the first successful connection, and the valve state and battery on every poll.
 4. Optionally, pair the dev bridge in the Home app with code `031-45-154` and try the tile. Remove the bridge from the Home app afterwards.
 
 On macOS the address is a CoreBluetooth UUID that only that Mac recognises. When you move to your real Homebridge, scan again there for its address.
@@ -53,7 +53,7 @@ On macOS the address is a CoreBluetooth UUID that only that Mac recognises. When
 ## Setup
 
 1. **Free the device.** It accepts one controller at a time. Close the Gardena app and turn off Bluetooth on any phone that has paired with it. If the plugin times out connecting, factory reset the device as described in its manual.
-2. **Install** on the Homebridge host. Build the tarball with `npm pack`, copy it over, then:
+2. **Install** on the Homebridge host. Build the tarball with `npm install && npm run build && npm pack`, copy it over, then:
    - Official Raspberry Pi image or apt package (`hb-service`). It bundles its own Node, so use that one:
      ```sh
      sudo -u homebridge /opt/homebridge/bin/npm --prefix /var/lib/homebridge install /path/to/homebridge-gardena-bluetooth-0.1.0.tgz
@@ -104,5 +104,5 @@ On macOS the address is a CoreBluetooth UUID that only that Mac recognises. When
 npm install
 npm test
 npm run dev    # local Homebridge using dev/config.json
-npm pack       # produces the tarball to install
+npm run build && npm pack    # produces the tarball to install
 ```
